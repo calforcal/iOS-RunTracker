@@ -20,15 +20,25 @@ struct AthleteOverview: View {
     }
     
     var body: some View {
-        Text("Hello \(athlete.firstName)")
-        TabView {
-            Tab("Music", systemImage: "music.pages.fill") {
-                ListeningHistoryView(usersService: usersService)
+        VStack(spacing: 0) {
+            Text("hi \(athlete.firstName)!")
+                .padding(.horizontal)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(red: 1.0, green: 0.89, blue: 0.88))
+                .font(.headline)
+            TabView {
+                Tab("Music", systemImage: "music.pages.fill") {
+                    ListeningHistoryView(usersService: usersService)
                 }
-            Tab("Activities", systemImage: "figure.run.square.stack.fill") {
-                ActivitiesListView(usersService: usersService)
+                Tab("Activities", systemImage: "figure.run.square.stack.fill") {
+                    ActivitiesListView(usersService: usersService)
+                }
             }
+            .tint(.pink)
         }
+        .padding(.top)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(red: 1.0, green: 0.89, blue: 0.88))
     }
 }
 

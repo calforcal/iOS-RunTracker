@@ -28,10 +28,12 @@ struct ActivitiesListView: View {
                 } else {
                     ForEach(activities) { activity in
                         ActivityListItem(activity: activity)
+                            .listRowBackground(Color.clear)
                     }
                 }
             }
-            Spacer()
+            .scrollContentBackground(.hidden)         // hide the List's default background
+            .background(Color(red: 1.0, green: 0.89, blue: 0.88))
         }
         .task {
             do {

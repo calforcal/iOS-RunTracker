@@ -44,6 +44,7 @@ struct RunTrackerApp: App {
             }
             .environment(appState)
             .animation(.default, value: appState.athlete != nil)
+            .backgroundStyle(Color.pink)
         }
     }
 }
