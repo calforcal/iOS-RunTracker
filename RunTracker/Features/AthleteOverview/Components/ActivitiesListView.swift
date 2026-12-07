@@ -21,27 +21,33 @@ struct ActivitiesListView: View {
     @State private var isFetchingData = true
 
     var body: some View {
-        VStack {
-            List {
-                if isFetchingData {
-                    ProgressView("Loading")
-                } else {
-                    ForEach(activities) { activity in
-                        ActivityListItem(activity: activity)
+        NavigationStack {
+            VStack {
+                List {
+                    if isFetchingData {
+                        ProgressView("Loading")
+                    } else {
+                        ForEach(activities) { activity in
+                            NavigationLink {
+                                DetailedActivityView(activity: activity, userService: usersService)
+                            } label: {
+                                ActivityListItem(activity: activity)
+                            }
                             .listRowBackground(Color.clear)
+                        }
                     }
                 }
+                .scrollContentBackground(.hidden)         // hide the List's default background
+                .background(Color(red: 1.0, green: 0.89, blue: 0.88))
             }
-            .scrollContentBackground(.hidden)         // hide the List's default background
-            .background(Color(red: 1.0, green: 0.89, blue: 0.88))
-        }
-        .task {
-            do {
-                activities = try await usersService.fetchAthleteActivities()
-            } catch {
-                print("Error fetching")
+            .task {
+                do {
+                    activities = try await usersService.fetchAthleteActivities()
+                } catch {
+                    print("Error fetching")
+                }
+                isFetchingData = false
             }
-            isFetchingData = false
         }
     }
 }

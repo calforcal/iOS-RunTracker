@@ -40,4 +40,14 @@ struct UsersService {
         let activities = response.compactMap(Activity.init)
         return activities
     }
+    
+    func fetchDetailedActivity(activityId: Int64) async throws -> DetailedActivity {
+        let response: Components.Schemas.DetailedActivityResponse = try await client.getActivityByStravaId(
+            path: .init(activity_id: String(activityId))
+        ).ok.body.json
+        guard let detailedActivity = DetailedActivity(response) else {
+            throw URLError(.cannotParseResponse)
+        }
+        return detailedActivity
+    }
 }
